@@ -93,6 +93,10 @@
 	vldr	d2, [src, #\base + 24]
 	vstr	\vreg, [dst, #\base + 32]
 	vldr	\vreg, [src, #\base + prefetch_lines * 64 - 32]
+#ifdef HAVE_32_BYTE_CACHE_LINE
+	/* Touch the odd 32-byte cache line on Cortex-A9 (32 B lines vs A15's 64 B). */
+	pld	[src, #\base + prefetch_lines * 64]
+#endif
 	vstr	d0, [dst, #\base + 40]
 	vldr	d0, [src, #\base + 40]
 	vstr	d1, [dst, #\base + 48]

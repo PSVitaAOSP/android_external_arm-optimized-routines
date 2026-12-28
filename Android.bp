@@ -61,8 +61,15 @@ cc_library_static {
     defaults: ["linux_bionic_supported"],
     arch: {
         arm: {
-            srcs: ["string/arm/memchr.S"],
-            asflags: ["-D__memchr_arm=memchr"],
+            srcs: [
+                "string/arm/memchr.S",
+                "string/arm/memcpy.S",
+            ],
+            asflags: [
+                "-D__memchr_arm=memchr",
+                "-D__memcpy_arm=memcpy",
+                "-DHAVE_32_BYTE_CACHE_LINE",
+            ],
             local_include_dirs: ["string/arm"],
         },
     },
