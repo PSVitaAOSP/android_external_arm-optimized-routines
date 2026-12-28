@@ -31,9 +31,14 @@ cc_library_static {
         "math",
         "math/include",
     ],
+    arch: {
+        arm: {
+            instruction_set: "arm",
+        },
+    },
     cflags: [
         "-fno-lto",
-        "-O2",
+        "-O3",
         "-fno-math-errno",
         "-DWANT_ROUNDING=1",
         "-DWANT_ERRNO=0",
