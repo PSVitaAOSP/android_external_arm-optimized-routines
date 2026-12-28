@@ -489,7 +489,6 @@ L(cpy_notaligned):
 	   alignment.  */
 	/* Bring DST to 64-bit alignment.  */
 	lsls	tmp2, dst, #29
-	pld	[src, #(2 * 64)]
 	beq	1f
 	rsbs	tmp2, tmp2, #0
 	sub	count, count, tmp2, lsr #29
@@ -501,10 +500,11 @@ L(cpy_notaligned):
 	strbne	tmp1, [dst], #1
 	strhcs	tmp2, [dst], #2
 1:
-	pld	[src, #(3 * 64)]
 	subs	count, count, #64
 	ldrlo	tmp2, [sp], #FRAME_SIZE
 	blo	L(tail63unaligned)
+	pld	[src, #(2 * 64)]
+	pld	[src, #(3 * 64)]
 	pld	[src, #(4 * 64)]
 
 #ifdef USE_NEON
